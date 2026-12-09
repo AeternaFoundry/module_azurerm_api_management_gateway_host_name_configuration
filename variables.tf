@@ -12,6 +12,11 @@ Optional:
     - request_client_certificate_enabled
     - tls10_enabled
     - tls11_enabled
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -24,6 +29,12 @@ EOT
     request_client_certificate_enabled = optional(bool)
     tls10_enabled                      = optional(bool)
     tls11_enabled                      = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

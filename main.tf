@@ -10,5 +10,15 @@ resource "azurerm_api_management_gateway_host_name_configuration" "api_managemen
   request_client_certificate_enabled = each.value.request_client_certificate_enabled
   tls10_enabled                      = each.value.tls10_enabled
   tls11_enabled                      = each.value.tls11_enabled
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
